@@ -31,30 +31,24 @@ export const registerSchema = z.object({
   city: z.string().trim().max(100).default(""),
   region: z.string().trim().max(100).default(""),
   age_18_plus: z.literal(true, {
-    errorMap: () => ({ message: "You must confirm that you are 18 or older" }),
+    error: "You must confirm that you are 18 or older",
   }),
   recovery_one_year: z.literal(true, {
-    errorMap: () => ({
-      message:
-        "MySazz currently requires at least one year of self-attested recovery progress",
-    }),
+    error:
+      "MySazz currently requires at least one year of self-attested recovery progress",
   }),
   member_confidentiality: z.literal(true, {
-    errorMap: () => ({
-      message: "You must agree to protect member privacy and confidentiality",
-    }),
+    error: "You must agree to protect member privacy and confidentiality",
   }),
   terms_accepted: z.literal(true, {
-    errorMap: () => ({ message: "You must accept the Terms of Service" }),
+    error: "You must accept the Terms of Service",
   }),
   privacy_accepted: z.literal(true, {
-    errorMap: () => ({ message: "You must accept the Privacy Policy" }),
+    error: "You must accept the Privacy Policy",
   }),
   not_medical_care: z.literal(true, {
-    errorMap: () => ({
-      message:
-        "You must acknowledge that MySazz does not replace professional care",
-    }),
+    error:
+      "You must acknowledge that MySazz does not replace professional care",
   }),
 });
 

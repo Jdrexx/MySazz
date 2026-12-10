@@ -15,6 +15,15 @@ export default function ResourcesPage() {
           </p>
         </div>
       </section>
+      <section className="card infoCard">
+        <h2>Browse government resource guides</h2>
+        <p>
+          Search a small directory of USAGov guides for food, housing,
+          utilities, and jobs. Each entry shows its source and when it was
+          checked.
+        </p>
+        <a href="/resources/directory">Open the resource directory</a>
+      </section>
       <section className="pricingGrid">
         <article className="card infoCard">
           <h2>988 Suicide & Crisis Lifeline</h2>

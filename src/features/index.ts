@@ -5,6 +5,7 @@ import { createMessagesRouter } from "./messages/routes";
 import { createModerationRouter } from "./moderation/routes";
 import { createNotificationsRouter } from "./notifications/routes";
 import { createPostsRouter } from "./posts/routes";
+import { createResourcesRouter } from "./resources/routes";
 import { createSearchRouter } from "./search/routes";
 import { createUploadsRouter } from "./uploads/routes";
 import { createUsersRouter } from "./users/routes";
@@ -31,6 +32,7 @@ export const featureRegistry = [
     createRouter: createModerationRouter,
   },
   { name: "messages", mountPath: "/api", createRouter: createMessagesRouter },
+  { name: "resources", mountPath: "/api", createRouter: createResourcesRouter },
 ];
 
 export function registerFeatures(app, context, features = featureRegistry) {

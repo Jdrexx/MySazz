@@ -183,6 +183,7 @@ export default function AdminPage() {
           ← Back to home
         </a>
         <h1>Admin Dashboard</h1>
+        <a href="/admin/resource-corrections">Resource corrections</a>
         <span className="status">{statusMsg}</span>
         <button onClick={refreshAll}>Refresh all</button>
       </div>

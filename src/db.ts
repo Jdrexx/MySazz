@@ -161,6 +161,18 @@ export function createTables(db) {
       CONSTRAINT connections_no_self CHECK (requester_id != recipient_id)
     );
 
+    CREATE TABLE IF NOT EXISTS resource_corrections (
+      id ${isPG ? "SERIAL" : "INTEGER"} PRIMARY KEY,
+      resource_id TEXT NOT NULL,
+      submitter_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      description TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'reviewed', 'dismissed')),
+      reviewer_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+      review_note TEXT NOT NULL DEFAULT '',
+      created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      reviewed_at TIMESTAMP
+    );
+
     CREATE TABLE IF NOT EXISTS activity_log (
       id ${isPG ? "SERIAL" : "INTEGER"} PRIMARY KEY,
       admin_id ${isPG ? "INTEGER" : "INTEGER"} NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -189,6 +201,7 @@ export function createTables(db) {
     "CREATE INDEX IF NOT EXISTS idx_connections_requester ON connections(requester_id, status)",
     "CREATE INDEX IF NOT EXISTS idx_connections_recipient ON connections(recipient_id, status)",
     "CREATE INDEX IF NOT EXISTS idx_user_consents_user ON user_consents(user_id, consent_type)",
+    "CREATE INDEX IF NOT EXISTS idx_resource_corrections_submitter ON resource_corrections(submitter_id)",
   ];
 
   if (isPG) {

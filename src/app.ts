@@ -96,6 +96,7 @@ export function createApp({ db, jwtSecret, config }: any = {}) {
         "search",
         "moderation",
         "messages",
+        "resources",
       ],
       email: { configured: email.enabled },
       realtime: {

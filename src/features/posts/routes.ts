@@ -28,12 +28,12 @@ export function createPostsRouter({ db }) {
     const whereBase =
       "WHERE (posts.user_id = ? OR posts.user_id IN (SELECT following_id FROM follows WHERE follower_id = ?))";
 
-    if (before) {
+    if (typeof before === "string" && before) {
       const parts = before.split("_");
       const beforeId = Number(parts[0]);
-      const beforeDate = parts.slice(1).join("_");
+      const beforeDate = parts.slice(1).join("_").replace("T", " ");
       if (beforeId && beforeDate) {
-        const cursorParams = [beforeDate, beforeDate, beforeId, ...params];
+        const cursorParams = [...params, beforeDate, beforeDate, beforeId];
         const posts = await getPosts(
           db,
           req.user.id,
@@ -65,7 +65,7 @@ export function createPostsRouter({ db }) {
     const limit = Math.min(Math.max(Number(req.query.limit) || 25, 1), 100);
     const params: any[] = [];
 
-    if (before) {
+    if (typeof before === "string" && before) {
       const parts = before.split("_");
       const beforeId = Number(parts[0]);
       const beforeDate = parts.slice(1).join("_").replace("T", " ");

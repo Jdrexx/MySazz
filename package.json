@@ -5,10 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "tsx src/server.ts",
+    "demo": "tsx scripts/local-demo.ts",
+    "demo:trace": "tsx scripts/resource-trace.ts",
     "start": "tsx src/server.ts",
     "build": "next build && tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "test": "NODE_ENV=test tsx --test tests/*.test.ts",
+    "test:frontend": "node --test tests/integrated-frontend.test.mjs",
     "scaffold:feature": "node scripts/scaffold-feature.mjs",
     "frontend:dev": "next dev -p 3001",
     "frontend:build": "next build",
@@ -32,7 +35,8 @@
     "react-dom": "^19.2.7",
     "socket.io": "^4.8.3",
     "socket.io-client": "^4.8.3",
-    "zod": "^3.24.1"
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
@@ -51,11 +55,13 @@
     "@types/supertest": "^7.2.0",
     "@typescript-eslint/parser": "^8.69.0",
     "supertest": "^7.0.0",
-    "tsx": "^4.23.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.69.0"
   },
   "overrides": {
-    "postcss": "^8.5.10"
+    "postcss": "^8.5.10",
+    "engine.io-client": {
+      "ws": "^8.23.0"
+    }
   }
 }

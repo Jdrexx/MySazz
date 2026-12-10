@@ -33,3 +33,5 @@ jobs:
       - run: npm run frontend:build
         env:
           NEXT_PUBLIC_API_URL: http://localhost:3000
+
+      - run: npm run test:frontend

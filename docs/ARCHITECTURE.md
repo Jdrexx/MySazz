@@ -76,6 +76,7 @@ Add more shared dependencies to `context` only when needed.
 | Search        | `src/features/search/routes.ts`        | Privacy-aware member and post search                                                                      |
 | Moderation    | `src/features/moderation/routes.ts`    | Reports, admin reports/users/post hiding/user suspension                                                  |
 | Messages      | `src/features/messages/routes.ts`      | Connection-gated encrypted messages, threads, SSE compatibility, Socket.IO emits                          |
+| Resources     | `src/features/resources/routes.ts`     | Source-backed catalog, private correction submission, moderator review                                    |
 | Video calls   | `src/lib/realtime.ts` + `app/page.tsx` | Connection-gated Socket.IO signaling for call invite/accept/reject/end plus WebRTC offer/answer/ICE relay |
 | Frontend      | `app/page.tsx`                         | Next.js dashboard UI for onboarding, profiles, posts, connections, notifications, chat, and video calls   |
 
