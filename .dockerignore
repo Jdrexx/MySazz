@@ -1,0 +1,8 @@
+.git
+.next
+.tmp
+node_modules
+.env
+.env.*
+social.sqlite*
+storage/uploads

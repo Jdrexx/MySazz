@@ -16,6 +16,7 @@ test("feature registry documents modular upgrade points", () => {
       "search",
       "moderation",
       "messages",
+      "resources",
     ],
   );
   for (const feature of featureRegistry) {

@@ -151,32 +151,43 @@ export function createUsersRouter({ db, config }) {
   });
 
   router.get("/me/export", memberRequired, async (req, res) => {
-    const [profile, consents, posts, comments, connections, rawMessages] =
-      await Promise.all([
-        db.get("SELECT * FROM member_profiles WHERE user_id = ?", req.user.id),
-        db.all(
-          "SELECT consent_type, document_version, accepted_at, withdrawn_at FROM user_consents WHERE user_id = ? ORDER BY accepted_at",
-          req.user.id,
-        ),
-        db.all(
-          "SELECT id, body, image_url, created_at, updated_at FROM posts WHERE user_id = ? ORDER BY created_at",
-          req.user.id,
-        ),
-        db.all(
-          "SELECT id, post_id, body, created_at FROM comments WHERE user_id = ? ORDER BY created_at",
-          req.user.id,
-        ),
-        db.all(
-          "SELECT id, requester_id, recipient_id, status, created_at, updated_at FROM connections WHERE requester_id = ? OR recipient_id = ? ORDER BY created_at",
-          req.user.id,
-          req.user.id,
-        ),
-        db.all(
-          "SELECT id, sender_id, recipient_id, body, read_at, created_at FROM messages WHERE sender_id = ? OR recipient_id = ? ORDER BY created_at",
-          req.user.id,
-          req.user.id,
-        ),
-      ]);
+    const [
+      profile,
+      consents,
+      posts,
+      comments,
+      connections,
+      rawMessages,
+      corrections,
+    ] = await Promise.all([
+      db.get("SELECT * FROM member_profiles WHERE user_id = ?", req.user.id),
+      db.all(
+        "SELECT consent_type, document_version, accepted_at, withdrawn_at FROM user_consents WHERE user_id = ? ORDER BY accepted_at",
+        req.user.id,
+      ),
+      db.all(
+        "SELECT id, body, image_url, created_at, updated_at FROM posts WHERE user_id = ? ORDER BY created_at",
+        req.user.id,
+      ),
+      db.all(
+        "SELECT id, post_id, body, created_at FROM comments WHERE user_id = ? ORDER BY created_at",
+        req.user.id,
+      ),
+      db.all(
+        "SELECT id, requester_id, recipient_id, status, created_at, updated_at FROM connections WHERE requester_id = ? OR recipient_id = ? ORDER BY created_at",
+        req.user.id,
+        req.user.id,
+      ),
+      db.all(
+        "SELECT id, sender_id, recipient_id, body, read_at, created_at FROM messages WHERE sender_id = ? OR recipient_id = ? ORDER BY created_at",
+        req.user.id,
+        req.user.id,
+      ),
+      db.all(
+        "SELECT resource_id, description, status, created_at, reviewed_at FROM resource_corrections WHERE submitter_id = ? ORDER BY created_at",
+        req.user.id,
+      ),
+    ]);
     const exported = {
       exported_at: new Date().toISOString(),
       account: {
@@ -191,6 +202,7 @@ export function createUsersRouter({ db, config }) {
       posts,
       comments,
       connections,
+      resource_corrections: corrections,
       messages: rawMessages.map((message) => ({
         ...message,
         body: decryptSensitive(message.body, config.dataEncryptionKey),

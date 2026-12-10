@@ -1,4 +1,7 @@
 // @ts-nocheck
+import { connection } from "next/server";
+import "./globals.css";
+
 export const metadata = {
   title: "MySazz — Your story. Your connections.",
   description:
@@ -6,9 +9,9 @@ export const metadata = {
   icons: { icon: "/brand/mysazz-mark.svg" },
 };
 
-import "./globals.css";
-
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  // The integrated server generates a fresh CSP nonce for every response.
+  await connection();
   return (
     <html lang="en">
       <body>

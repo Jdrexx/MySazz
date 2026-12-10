@@ -52,6 +52,7 @@ export function getRuntimeConfig(env = process.env) {
     nodeEnv,
     isProduction,
     port: Number(env.PORT || 3000),
+    bindHost: env.BIND_HOST || undefined,
     dbFile: env.DB_FILE || "social.sqlite",
     databaseUrl: env.DATABASE_URL || "",
     uploadDir:

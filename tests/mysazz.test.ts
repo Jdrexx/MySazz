@@ -20,6 +20,10 @@ test("requires all MySazz eligibility and privacy attestations", async () => {
     .post("/api/auth/register")
     .send(missingConsent);
   assert.equal(rejected.status, 400);
+  assert.equal(
+    rejected.body.error,
+    "You must agree to protect member privacy and confidentiality",
+  );
 
   const accepted = await register(
     app,
@@ -32,6 +36,46 @@ test("requires all MySazz eligibility and privacy attestations", async () => {
     "friendship",
     "peer_support",
   ]);
+});
+
+test("paginates community and following feeds across posts with the same timestamp", async () => {
+  const { app, db } = setup();
+  const member = await register(app, "feed_member", "feed.member@example.com");
+  assert.equal(member.status, 201);
+  const cookie = member.headers["set-cookie"];
+  const postIds = [];
+  for (const body of ["First", "Second", "Third"]) {
+    const posted = await request(app)
+      .post("/api/posts")
+      .set("Cookie", cookie)
+      .send({ body });
+    assert.equal(posted.status, 201);
+    postIds.push(posted.body.post.id);
+  }
+  await db.run("UPDATE posts SET created_at = ?", "2026-11-01 12:00:00");
+
+  for (const route of ["/api/posts", "/api/feed"]) {
+    const first = await request(app)
+      .get(route)
+      .set("Cookie", cookie)
+      .query({ limit: 2 });
+    assert.equal(first.status, 200);
+    assert.deepEqual(
+      first.body.posts.map((post) => post.id),
+      [postIds[2], postIds[1]],
+    );
+    assert.ok(first.body.next);
+    const second = await request(app)
+      .get(route)
+      .set("Cookie", cookie)
+      .query({ limit: 2, before: first.body.next });
+    assert.equal(second.status, 200);
+    assert.deepEqual(
+      second.body.posts.map((post) => post.id),
+      [postIds[0]],
+    );
+    assert.equal(second.body.next, null);
+  }
 });
 
 test("keeps sensitive profile fields private until the member opts in", async () => {

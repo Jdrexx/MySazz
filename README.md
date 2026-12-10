@@ -97,7 +97,7 @@ The Terms, Privacy Policy, and eligibility language in the app are product draft
 ## Technology
 
 - Next.js 16 and React 19
-- Express 4 API
+- Express 5 API
 - TypeScript
 - SQLite for local/single-instance use
 - Preliminary PostgreSQL query-wrapper support
@@ -122,7 +122,7 @@ The square mark is stored at `public/brand/mysazz-mark.svg`. The landing-page im
 
 Requirements:
 
-- Node.js 20 or newer
+- Node.js 22, as used by CI and the Docker image
 - npm
 
 Install and run the integrated API and Next.js application:
@@ -148,12 +148,36 @@ Open [http://localhost:3001](http://localhost:3001).
 
 The first registered account becomes an administrator only in development/test unless `BOOTSTRAP_FIRST_USER_ADMIN=false`. Production never uses the first-user shortcut.
 
+## Local portfolio demo
+
+Run `npm run demo` on Node 22 to build and start the demo. Open the loopback URL printed by the
+command and use its generated session password with the fictional accounts
+listed in the walkthrough. The demo uses a temporary SQLite database with
+sample consent records, a mutual connection, a message, a reported story,
+a resource correction, and a disposable account to delete. Press Ctrl+C
+to stop the server and remove the demo data. Restart for a clean scenario.
+
+The public **Resource directory** at `/resources/directory` is a small
+pilot catalog of USAGov guides. Its four records include the official
+link and the date that link was checked. Signed-in members can submit a
+private correction from the directory. Moderators can record a decision
+and review note from **Admin Dashboard → Resource corrections**. The
+published catalog is curated in source, so a review decision records
+what the moderator did without automatically rewriting a public listing.
+
+Run `npm run demo:trace` for an offline evaluation over nine labeled
+queries. In the December 9, 2026 run, all seven expected results
+returned the labeled official source URL and a check date. Both
+out-of-scope queries correctly returned no results. The evaluation measures
+whether a returned record can be traced to its source in the pilot.
+
 ## Validation
 
 ```bash
 npm test
 npm run typecheck
 npm run build
+npm run test:frontend
 ```
 
 The current suite covers membership attestations, profile privacy, protected media, connections, blocks, encrypted messages, two-factor authentication, production email gating, account export/deletion, persistent SQLite paths, moderation, and realtime video signaling.
